@@ -1,0 +1,27 @@
+CXX = g++
+CXXFLAGS = -std=c++17 -Wall -Wextra -O2
+
+CORE_SRCS = Vehicle.cpp Strategy.cpp VehicleFleet.cpp
+CORE_OBJS = $(CORE_SRCS:.cpp=.o)
+
+module.o: $(CORE_SRCS)
+    $(CXX) $(CXXFLAGS) -c $(CORE_SRCS)
+
+demo: demo.cpp module.o
+    $(CXX) $(CXXFLAGS) demo.cpp $(CORE_OBJS) -o demo
+
+run-demo: demo
+    ./demo
+
+test: test.cpp module.o
+    $(CXX) $(CXXFLAGS) test.cpp $(CORE_OBJS) -o test
+
+run-test: test
+    ./test
+
+clean:
+    rm -f *.o demo test
+
+rebuild: clean demo test
+
+.PHONY: module.o demo run-demo test run-test clean rebuild
